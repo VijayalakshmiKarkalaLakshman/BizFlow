@@ -1,9 +1,9 @@
 import  "./Header.css"
-function header()
+function header({title})
 {
     return(
         <aside className="header">
-        <h2>Dashboard</h2>
+        <h2>{title}</h2>
         <span>Welcome Admin</span>
         </aside>
     );

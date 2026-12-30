@@ -20,7 +20,7 @@ import "./Sidebar.css";
 
 const menuItems = ["Dashboard","Products","Customers","Suppliers","Purchase","Sales","Inventory","Reports"];
 
-function Sidebar()
+function Sidebar({onSelect})
 {
     return(
         <aside className="sidebar">
@@ -28,7 +28,9 @@ function Sidebar()
         
         <ul>
             {menuItems.map((menu) => (
-                <li key={menu}>{menu}</li>
+
+                <li key={menu} onClick={() => onSelect(menu)}>{menu}</li>
+                // <li key={menu}>{menu}</li>
             ))}
         </ul>
         </aside>
