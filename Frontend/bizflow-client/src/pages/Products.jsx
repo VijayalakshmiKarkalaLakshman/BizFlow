@@ -21,8 +21,15 @@ function Products() {
 
     function handleSubmit(e) {
         e.preventDefault();
-        setProducts([...products, { id: Date.now(), ...form }]);
-        setForm({ code: "", name: "", category: "", unit: "", sellingprice: "" });
+
+        if (products.some((product) => product.code.toLowerCase() == form.code.toLocaleLowerCase())) {
+            alert("Product code already exists");
+        }
+        else {
+            setProducts([...products, { id: Date.now(), ...form }]);
+            setForm({ code: "", name: "", category: "", unit: "", sellingprice: "" });
+        }
+
     }
 
     function handleDelete(id) {
