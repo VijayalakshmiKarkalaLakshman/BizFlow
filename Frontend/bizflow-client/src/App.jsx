@@ -1,6 +1,7 @@
 
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
+import Dashboard  from "./pages/Dashboard";
 import "./App.css";
 
 function App() {
@@ -9,7 +10,9 @@ function App() {
       <Sidebar />
       <div className="main">
         <Header />
+          <Dashboard />
       </div>
+     
     </div>
   );
 }
