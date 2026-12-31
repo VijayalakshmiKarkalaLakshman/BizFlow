@@ -4,3 +4,13 @@ GET {{BizFlow.API_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+POST https://localhost:7260/api/Products
+Content-Type: application/json
+
+{
+  "code": "P003",
+  "name": "USB Cable",
+  "unit": "piece",
+  "sellingPrice": 350,
+  "categoryId": 1
+}

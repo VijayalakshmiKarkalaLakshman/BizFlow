@@ -1,10 +1,11 @@
-﻿using BizFlow.Infrastructure.Data;
+﻿using BizFlow.Application.DTOs;
+using BizFlow.Application.Interfaces;
+using BizFlow.Domain.Entities;
+using BizFlow.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using BizFlow.Application.Interfaces;
-using BizFlow.Application.DTOs;
-using Microsoft.EntityFrameworkCore;
 
 namespace BizFlow.Infrastructure.Services;
 
@@ -25,5 +26,29 @@ public class ProductService(BizFlowDbContext bizFlowDbContext) :IProductService
             .ToListAsync();
 
         return products;
+    }
+
+    public async Task<bool> CreateAsync(CreateProductDto createProductDto)
+    {
+        bool exist = await bizFlowDbContext.Products.AnyAsync(p => p.ProductCode == createProductDto.Code);
+        if (exist)
+        {
+            return false;
+        }
+
+        var product = new Product
+        {
+            ProductCode = createProductDto.Code,
+            ProductName = createProductDto.Name,
+            Unit = createProductDto.Unit,
+            SellingPrice = createProductDto.SellingPrice,
+            CategoryId = createProductDto.CategoryId,
+            IsActive = true
+        };
+
+        bizFlowDbContext.Products.Add(product);
+        await bizFlowDbContext.SaveChangesAsync();
+        return true;
+
     }
 }
