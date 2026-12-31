@@ -1,6 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\BizFlow.Domain\BizFlow.Domain.csproj" />
     <ProjectReference Include="..\BizFlow.Application\BizFlow.Application.csproj" />
   </ItemGroup>
