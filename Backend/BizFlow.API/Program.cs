@@ -1,5 +1,7 @@
 using BizFlow.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using BizFlow.Application.Interfaces;
+using BizFlow.Infrastructure.Services;
 
 
 
@@ -14,7 +16,11 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<BizFlowDbContext>(options =>
 options.UseSqlServer(builder.Configuration.GetConnectionString("BizFlowDb")));
 
+builder.Services.AddScoped<IProductService, ProductService>();
+
 var app = builder.Build();
+
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
